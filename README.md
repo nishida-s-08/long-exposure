@@ -64,7 +64,7 @@ new LongExposure(renderer, scene, {
   sky: { top: '#cfe0f2', side: '#f1e6d6', ground: '#8f7a62', power: 2.6, low: -0.35 },   // low: how far below the horizon light still comes from
   exposure: 1, contrast: 1.28, saturation: 1.1, bloom: 0.05, vignette: 0.3, grain: 0.012,
   environmentDiffuse: 0.12,   // how much unshadowed diffuse light the environment map keeps
-  reflectionShadow: 0.85,     // how strongly blocked sky dims reflections
+  reflectionShadow: 1,        // how strongly blocked sky dims reflections
 })
 ```
 

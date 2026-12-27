@@ -18,7 +18,7 @@ function patchChunks(diffuse, reflection) { if (patched) return; patched = true
   const swap = (chunk, from, to) => { const s = ShaderChunk[chunk], n = s.replace(from, to); if (n === s) console.warn(`long-exposure: this version of three.js has a different ${chunk}, reflections will not be shadowed`); ShaderChunk[chunk] = n }
   swap('lights_fragment_begin', 'IncidentLight directLight;', 'IncidentLight directLight; float leSeen = 1., leDiffuse = 1., leShadow = 1.;')
   swap('lights_fragment_begin', /directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap[^;]+);/, (_, x) => `leShadow = ${x}; directLight.color *= leShadow;
-    if (abs(directionalLightShadow.shadowRadius - ${TAG}) < 1e-3) { leDiffuse = ${diffuse.toFixed(3)}; float a = max(dot(reflect(-geometryViewDir, geometryNormal), directLight.direction), 0.); leSeen = dot(geometryNormal, directLight.direction) > 0. ? 1. - ${(reflection * 5).toFixed(3)} * a * a * a * (1. - leShadow) : 1.; }`)
+    if (abs(directionalLightShadow.shadowRadius - ${TAG}) < 1e-3) { leDiffuse = ${diffuse.toFixed(3)}; float a = max(dot(reflect(-geometryViewDir, geometryNormal), directLight.direction), 0.); leSeen = dot(geometryNormal, directLight.direction) > 0. ? 1. - ${reflection.toFixed(3)} * min(1., 7. * a * a) * (1. - leShadow) : 1.; }`)
   ShaderChunk.lights_fragment_maps += `
 #if defined( RE_IndirectDiffuse )
   iblIrradiance *= leDiffuse;
@@ -34,7 +34,7 @@ function patchChunks(diffuse, reflection) { if (patched) return; patched = true
 export class LongExposure {
   constructor(renderer, scene, o = {}) {
     this.r = renderer; this.scene = scene
-    this.o = o = { center: [0, 0, 0], radius: 10, shadowSize: 2048, exposure: 1, bloom: 0.05, vignette: 0.3, grain: 0.012, saturation: 1.1, contrast: 1.28, environmentDiffuse: 0.12, reflectionShadow: 0.85, ...o,
+    this.o = o = { center: [0, 0, 0], radius: 10, shadowSize: 2048, exposure: 1, bloom: 0.05, vignette: 0.3, grain: 0.012, saturation: 1.1, contrast: 1.28, environmentDiffuse: 0.12, reflectionShadow: 1, ...o,
       sun: { from: [-6, 12, 12], color: '#ffe9cf', power: 3, size: 0.09, ...o.sun }, sky: { top: '#cfe0f2', side: '#f1e6d6', ground: '#8f7a62', power: 2.6, low: -0.35, ...o.sky } }
     patchChunks(o.environmentDiffuse, o.reflectionShadow)
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.toneMapping = NoToneMapping
@@ -45,7 +45,7 @@ export class LongExposure {
     this.one = new WebGLRenderTarget(1, 1, { type: HalfFloatType }); this.sum = new WebGLRenderTarget(1, 1, { type: FloatType, depthBuffer: false })
     this.glow = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: LinearMipmapLinearFilter })
     this.quad = new Mesh(new PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.qs = new Scene(); this.qs.add(this.quad); this.qc = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
-    this.mAdd = quadMat('varying vec2 u; uniform sampler2D t; void main() { gl_FragColor = vec4(min(texture2D(t, u).rgb, vec3(12.)), 1.); }', { t: { value: this.one.texture } }, { blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneFactor })
+    this.mAdd = quadMat('varying vec2 u; uniform sampler2D t; void main() { gl_FragColor = vec4(clamp(texture2D(t, u).rgb, 0., 12.), 1.); }', { t: { value: this.one.texture } }, { blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneFactor })
     this.mCopy = quadMat('varying vec2 u; uniform sampler2D t; uniform float k; void main() { gl_FragColor = vec4(texture2D(t, u).rgb * k, 1.); }', { t: { value: this.sum.texture }, k: { value: 1 } })
     this.mDev = quadMat(`varying vec2 u; uniform sampler2D t, b; uniform float k, e, a; uniform vec4 p; uniform float c0;
       // AgX (Troy Sobotka), polynomial by Benjamin Wrensch
