@@ -4,7 +4,7 @@
 
 ![腕時計の機械。線の左がふつうの three.js、右が long-exposure](media/watch.webp)
 
-[**デモをさわる**](https://nishida-s-08.github.io/long-exposure/)（白い線を動かす・時計を回す・手を止める） · [English](README.md)
+[**デモをさわる**](https://nishida-s-08.github.io/long-exposure/?lang=ja)（白い線を動かす・時計を回す・手を止める） · [English](README.md)
 
 カメラは、シャッターが開いている間の光を集めて1枚にします。同じことを、ふつうの WebGL の描画でやっています。1回描くごとに、次の4つを少しずつ動かします。
 

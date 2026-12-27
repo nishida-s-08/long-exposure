@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { LongExposure } from '../src/long-exposure.js'
 import { softboxes } from '../src/surfaces.js'
 import { SCENES } from './scenes.js'
+import { JA, NAMES } from './ja.js'
 const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search), MAX = 256
 let r; try { r = new THREE.WebGLRenderer({ canvas: $('#v'), antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!r.getContext().getExtension('EXT_color_buffer_float')) throw 0 } catch (e) { $('#sorry').hidden = false; throw e }
 const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 200); let now, t = 0, playing = false, split = +(Q.get('split') ?? 0.5), dirty = true, yaw = 0, pitch = 0, zoom = 1, per = 6, last = 0
@@ -51,7 +52,7 @@ const W = $('#wipe'); let held = false; W.onpointerdown = (e) => { held = true; 
 W.onkeydown = (e) => { const d = { ArrowLeft: -0.03, ArrowRight: 0.03 }[e.key]; if (d) { split = Math.max(0, Math.min(1, split + d)); wipe(); e.preventDefault() } }
 $('#t').oninput = () => { t = $('#t').value * now.end * 0.9995; playing = false; ic(); dirty = true }
 $('#play').onclick = () => { if (!playing && t > now.end - 0.1) t = 0; playing = !playing; ic() }
-const names = Object.keys(SCENES); if (names.length > 1) for (const n of names) { const b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; b.textContent = SCENES[n].label; b.onclick = () => { load(n); $('#t').value = t / now.end }; $('#scenes').append(b) }
+const names = Object.keys(SCENES); if (names.length > 1) for (const n of names) { const b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; b.textContent = JA ? NAMES[n] : SCENES[n].label; b.onclick = () => { load(n); $('#t').value = t / now.end }; $('#scenes').append(b) }
 addEventListener('resize', size); load(Q.get('scene') && SCENES[Q.get('scene')] ? Q.get('scene') : names[0]); $('#t').value = t / now.end; requestAnimationFrame((m) => { last = m; tick(m) })
 window.ready = 1; window.demo = { get count() { return now.le.count }, get per() { return per }, set(o) { if ('t' in o) t = o.t; if ('split' in o) split = o.split; if ('yaw' in o) yaw = o.yaw; dirty = true; wipe() }, load,
   film(at, sp) { playing = false; still = true; split = sp; wipe(); now.le.frame(cam, (x) => { t = x; return place() }, at, { shutter: 0.02, samples: 64 }); t = at; plain(); dirty = needs = false } }
