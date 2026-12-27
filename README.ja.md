@@ -59,3 +59,5 @@ renderer.setAnimationLoop(() => {
 この部品を使って、1文の質問から断面の3D解説動画を作るスキル [cutaway-video](https://github.com/nishida-s-08/cutaway-video) も公開しています。
 
 MIT ライセンスです。
+
+公開しているページでは、訪問数を [GoatCounter](https://www.goatcounter.com/) で数えています。送るのはページの場所と題名、どのサイトから来たか、画面の幅だけで、Cookie は使いません。ご自分で置いたページは数えません。

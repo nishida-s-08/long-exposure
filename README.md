@@ -100,3 +100,5 @@ npm install && npm run build   # writes docs/
 The four demo scenes are plain code, with no model files. The moka pot and the music box were written by Claude Code from one question each, with the [cutaway-video](https://github.com/nishida-s-08/cutaway-video) skill, which draws its videos with this file.
 
 MIT licence.
+
+The hosted page counts visits with [GoatCounter](https://www.goatcounter.com/): page path, title, referring site and screen width, without cookies. Copies you host yourself are not counted.
