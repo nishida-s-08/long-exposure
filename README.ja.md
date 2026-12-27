@@ -56,4 +56,6 @@ renderer.setAnimationLoop(() => {
 - 動き続ける画面には向きません。商品の表示、サムネイル、静止画、1コマずつ書き出す動画のための物です
 - EffectComposer とはつなげられません。WebGLRenderer 専用です
 
+この部品を使って、1文の質問から断面の3D解説動画を作るスキル [cutaway-video](https://github.com/nishida-s-08/cutaway-video) も公開しています。
+
 MIT ライセンスです。

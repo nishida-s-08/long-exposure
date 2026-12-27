@@ -97,6 +97,6 @@ If you only need soft shadows on the ground, drei's `AccumulativeShadows` is lig
 npm install && npm run build   # writes docs/
 ```
 
-The four demo scenes are plain code, with no model files. The moka pot and the music box were written by Claude Code from one question each.
+The four demo scenes are plain code, with no model files. The moka pot and the music box were written by Claude Code from one question each, with the [cutaway-video](https://github.com/nishida-s-08/cutaway-video) skill, which draws its videos with this file.
 
 MIT licence.
