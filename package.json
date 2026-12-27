@@ -1,0 +1,17 @@
+{
+  "name": "long-exposure",
+  "version": "0.1.0",
+  "description": "Make a three.js scene look photographed: draw it many times, move the light and the lens a little each time, keep the average.",
+  "type": "module",
+  "main": "src/long-exposure.js",
+  "exports": { ".": "./src/long-exposure.js", "./surfaces": "./src/surfaces.js" },
+  "files": ["src"],
+  "sideEffects": false,
+  "scripts": { "build": "sh build.sh" },
+  "keywords": ["three", "threejs", "webgl", "rendering", "soft-shadows", "ambient-occlusion", "depth-of-field", "motion-blur"],
+  "repository": "github:nishida-s-08/long-exposure",
+  "homepage": "https://nishida-s-08.github.io/long-exposure/",
+  "license": "MIT",
+  "peerDependencies": { "three": ">=0.172.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}
